@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Moment 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #fff7f5;
+  color: #4a3038;
+  overflow-x: hidden;
+}
+
+/* =========================
+   LOVE WAVES
+========================= */
+
+.wave-area {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(221, 143, 163, 0.22);
+  border-radius: 50%;
+  animation: wavePulse 8s infinite ease-out;
+}
+
+.wave:nth-child(1) {
+  width: 250px;
+  height: 250px;
+}
+
+.wave:nth-child(2) {
+  width: 450px;
+  height: 450px;
+  animation-delay: 2s;
+}
+
+.wave:nth-child(3) {
+  width: 700px;
+  height: 700px;
+  animation-delay: 4s;
+}
+
+.wave:nth-child(4) {
+  width: 1000px;
+  height: 1000px;
+  animation-delay: 6s;
+}
+
+@keyframes wavePulse {
+  0% {
+    transform: translate(-50%, -50%) scale(.7);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatHeart linear forwards;
+  opacity: .8;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(.7) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .9;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(var(--move))
+               scale(1.2) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 22px;
+}
+
+.hero-content {
+  max-width: 700px;
+  animation: appear 1.5s ease;
+}
+
+.little-label {
+  display: inline-block;
+  padding: 9px 18px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid #efd8dc;
+  border-radius: 50px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #a76576;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 10vw, 78px);
+  color: #713e4d;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #c87891;
+}
+
+.date {
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #9c6875;
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: #876b73;
+  margin-bottom: 35px;
+}
+
+/* =========================
+   LOVE BUTTON
+========================= */
+
+.love-button {
+  position: relative;
+  border: none;
+  padding: 17px 30px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #d78399, #b96880);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(185,104,128,.25);
+  transition: .25s;
+  overflow: hidden;
+}
+
+.love-button:hover {
+  transform: translateY(-3px);
+}
+
+.love-button:active {
+  transform: scale(.94);
+}
+
+.love-button::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255,255,255,.5);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.love-button:active::after {
+  animation: buttonWave .7s ease-out;
+}
+
+@keyframes buttonWave {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+  min-height: 90vh;
+  padding: 90px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 680px;
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(220,175,184,.5);
+  border-radius: 30px;
+  padding: 45px 30px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(130,70,85,.08);
+}
+
+.card-heart {
+  font-size: 45px;
+  margin-bottom: 15px;
+  animation: gentleHeart 2s infinite ease-in-out;
+}
+
+@keyframes gentleHeart {
+  0%,100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.card h2 {
+  font-size: clamp(32px, 7vw, 50px);
+  color: #713e4d;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: #b96880;
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.card p {
+  color: #765f66;
+  line-height: 1.9;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+/* =========================
+   DATE CARD
+========================= */
+
+.date-big {
+  font-size: clamp(40px, 10vw, 70px);
+  color: #c87891;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.date-small {
+  color: #927079;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+  text-align: left;
+}
+
+.message h2 {
+  text-align: center;
+}
+
+.message-text {
+  background: #fff9f8;
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid #f0dfe2;
+}
+
+.message-text p {
+  margin-bottom: 18px;
+}
+
+.signature {
+  text-align: right;
+  color: #a76576;
+  font-style: italic;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final {
+  min-height: 100vh;
+  text-align: center;
+  padding: 100px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-content {
+  max-width: 650px;
+}
+
+.final-date {
+  font-size: clamp(35px, 8vw, 60px);
+  color: #b96880;
+  margin-bottom: 25px;
+}
+
+.final h2 {
+  font-size: clamp(35px, 8vw, 55px);
+  color: #713e4d;
+  margin-bottom: 20px;
+}
+
+.final p {
+  color: #876b73;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  z-index: 20;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  border: 1px solid #efd8dc;
+
+  background: rgba(255,255,255,.85);
+  color: #a76576;
+
+  font-size: 20px;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(120,60,80,.12);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 35px 20px;
+  color: #a27b84;
+  font-size: 13px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hidden-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s ease;
+}
+
+.hidden-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px) {
+
+  .card {
+    padding: 35px 20px;
+  }
+
+  .card p {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOVE WAVES -->
+
+<div class="wave-area">
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+</div>
+
+<!-- MUSIC -->
+
+<button class="music-button" id="musicButton">
+  ♫
+</button>
+
+<audio id="music" loop>
+  <!-- We'll add your music file later -->
+  <!-- Example:
+  <source src="music.mp3" type="audio/mpeg">
+  -->
+</audio>
+
+
+<main>
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="little-label">
+      💌 A LITTLE MOMENT
+    </div>
+
+    <h1>
+      A story made<br>
+      <span>for you.</span>
+    </h1>
+
+    <div class="date">
+      DECEMBER 3RD, 2025
+    </div>
+
+    <p class="hero-subtitle">
+      The day our story began.
+    </p>
+
+    <button
+      class="love-button"
+      onclick="openStory(this)"
+    >
+      💗 Open Our Story
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     BEGINNING
+========================= -->
+
+<section class="section hidden-section">
+
+  <div class="card">
+
+    <div class="card-heart">
+      💗
+    </div>
+
+    <h2>Where It Began</h2>
+
+    <div class="date-big">
+      03 • 12 • 2025
+    </div>
+
+    <p class="date-small">
+      EVERY STORY HAS A BEGINNING
+    </p>
+
+    <p>
+      Some days look ordinary when they happen,
+      but later you realize they were the beginning
+      of something you'll always remember.
+    </p>
+
+    <button
+      class="love-button"
+      onclick="nextLove(this)"
+    >
+      Continue 💗
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     NEW CHAPTER
+========================= -->
+
+<section class="section hidden-section">
+
+  <div class="card">
+
+    <div class="card-heart">
+      🎓
+    </div>
+
+    <h2>A New Chapter</h2>
+
+    <p>
+      School is over, and life is starting to look
+      a little different now.
+    </p>
+
+    <p>
+      Things are changing. We're further apart,
+      and sometimes I wish distance wasn't something
+      we had to deal with.
+    </p>
+
+    <p>
+      But being far away doesn't erase the moments
+      we've shared.
+    </p>
+
+    <button
+      class="love-button"
+      onclick="nextLove(this)"
+    >
+      Keep Reading 💕
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MAIN MESSAGE
+========================= -->
+
+<section class="section hidden-section">
+
+  <div class="card message">
+
+    <div class="card-heart">
+      💌
+    </div>
+
+    <h2>Something I Want You To Know</h2>
+
+    <div class="message-text">
+
+      <p>
+        December 3rd, 2025 will always be a date
+        I'll remember.
+      </p>
+
+      <p>
+        It was the day our story began, and honestly,
+        I didn't know then how much you would come
+        to mean to me.
+      </p>
+
+      <p>
+        Now that I've finished secondary school,
+        things are changing and we're not as close
+        physically as we used to be.
+      </p>
+
+      <p>
+        But even with the distance, I don't want you
+        to forget how much I appreciate having you
+        in my life.
+      </p>
+
+      <p>
+        We've had our moments, our laughs,
+        our conversations and memories that I'll
+        always carry with me.
+      </p>
+
+      <p>
+        I'm grateful for every one of them.
+      </p>
+
+      <p>
+        I don't know exactly what the future has
+        planned for us, but I'm happy that our paths
+        crossed.
+      </p>
+
+      <p>
+        Thank you for being part of my story. ❤️
+      </p>
+
+      <p>
+        And if I could go back to December 3rd, 2025
+        and choose again...
+      </p>
+
+      <p>
+        <strong>
+          I'd still choose you.
+        </strong>
+      </p>
+
+      <p class="signature">
+        — With love
+      </p>
+
+    </div>
+
+    <br>
+
+    <button
+      class="love-button"
+      onclick="nextLove(this)"
+    >
+      One More Thing... 💗
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final hidden-section">
+
+  <div class="final-content">
+
+    <div class="final-date">
+      03 • 12 • 2025
+    </div>
+
+    <h2>
+      The beginning<br>
+      of our little story.
+    </h2>
+
+    <p>
+      Distance may change where two people are,
+      but it doesn't erase the memories they've made.
+    </p>
+
+    <button
+      class="love-button"
+      onclick="replayStory()"
+    >
+      💗 Replay Our Story
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer>
+  💌 Little Moments<br><br>
+  Made with love by David ✨
+</footer>
+
+
+<script>
+
+/* =========================
+   CREATE HEART
+========================= */
+
+function createHeart(x, y) {
+
+  const heart = document.createElement("div");
+
+  const hearts = [
+    "💗",
+    "💕",
+    "💖",
+    "💞",
+    "♡",
+    "♥"
+  ];
+
+  heart.className = "heart";
+
+  heart.innerHTML =
+    hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left =
+    (x || Math.random() * 100) + "vw";
+
+  heart.style.setProperty(
+    "--move",
+    (Math.random() * 180 - 90) + "px"
+  );
+
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+
+/* =========================
+   HEART BURST
+========================= */
+
+function heartBurst(button) {
+
+  const rect = button.getBoundingClientRect();
+
+  const centerX =
+    rect.left + rect.width / 2;
+
+  const centerY =
+    rect.top + rect.height / 2;
+
+  for (let i = 0; i < 12; i++) {
+
+    const heart =
+      document.createElement("div");
+
+    const hearts = [
+      "💗",
+      "💕",
+      "💖",
+      "♡"
+    ];
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.position = "fixed";
+
+    heart.style.left =
+      centerX + (Math.random() * 120 - 60) + "px";
+
+    heart.style.top =
+      centerY + "px";
+
+    heart.style.bottom = "auto";
+
+    heart.style.setProperty(
+      "--move",
+      (Math.random() * 200 - 100) + "px"
+    );
+
+    heart.style.fontSize =
+      (14 + Math.random() * 16) + "px";
+
+    heart.style.animationDuration =
+      (2 + Math.random() * 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+}
+
+
+/* =========================
+   OPEN STORY
+========================= */
+
+function openStory(button) {
+
+  heartBurst(button);
+
+  const sections =
+    document.querySelectorAll(".hidden-section");
+
+  sections[0].scrollIntoView({
+    behavior: "smooth"
+  });
+
+  setTimeout(() => {
+    sections[0].classList.add("show");
+  }, 400);
+}
+
+
+/* =========================
+   NEXT LOVE
+========================= */
+
+function nextLove(button) {
+
+  heartBurst(button);
+
+  const current =
+    button.closest(".section");
+
+  let next =
+    current.nextElementSibling;
+
+  while (
+    next &&
+    !next.classList.contains("section") &&
+    !next.classList.contains("final")
+  ) {
+    next = next.nextElementSibling;
+  }
+
+  if (next) {
+
+    next.scrollIntoView({
+      behavior: "smooth"
+    });
+
+    setTimeout(() => {
+      next.classList.add("show");
+    }, 400);
+  }
+}
+
+
+/* =========================
+   REPLAY
+========================= */
+
+function replayStory() {
+
+  for (let i = 0; i < 20; i++) {
+    createHeart();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+/* =========================
+   BACKGROUND HEARTS
+========================= */
+
+setInterval(() => {
+
+  if (Math.random() > .45) {
+    createHeart();
+  }
+
+}, 1800);
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const music =
+  document.getElementById("music");
+
+const musicButton =
+  document.getElementById("musicButton");
+
+let playing = false;
+
+musicButton.addEventListener(
+  "click",
+  function() {
+
+    if (!music.src) {
+      alert(
+        "Add your music file later as music.mp3 🎵"
+      );
+      return;
+    }
+
+    if (playing) {
+
+      music.pause();
+
+      musicButton.innerHTML = "♫";
+
+      playing = false;
+
+    } else {
+
+      music.play();
+
+      musicButton.innerHTML = "♫ 🔊";
+
+      playing = true;
+
+    }
+
+  }
+);
+
+
+/* =========================
+   SHOW FIRST SECTION
+========================= */
+
+const observer =
+  new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+        }
+
+      });
+
+    },
+    {
+      threshold: .2
+    }
+  );
+
+
+document
+  .querySelectorAll(".hidden-section")
+  .forEach(section => {
+
+    observer.observe(section);
+
+  });
+
+</script>
+
+</body>
+</html>
