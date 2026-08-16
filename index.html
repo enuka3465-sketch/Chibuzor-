@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Little Moments 💕</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #18001f, #5b1748, #170019);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+}
+
+h1 {
+    font-size: 32px;
+    text-shadow: 0 0 20px #ff4f91;
+}
+
+p {
+    opacity: 0.8;
+}
+
+button {
+    margin-top: 25px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 40px;
+    background: #ff3f81;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #ff3f81;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+#message {
+    margin-top: 30px;
+    font-size: 20px;
+    min-height: 60px;
+    transition: 0.4s;
+}
+
+.credit {
+    position: fixed;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    opacity: 0.6;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 25px;
+    animation: fly 2s ease-out forwards;
+}
+
+@keyframes fly {
+    from {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💗 Little Moments 💗</h1>
+
+    <p>Tap the button for a little positivity ✨</p>
+
+    <button id="loveButton">Press Me 💕</button>
+
+    <div id="message"></div>
+
+</div>
+
+<div class="credit">
+    Made with ❤️ by David
+</div>
+
+<script>
+
+var messages = [
+    "✨ You are capable of more than you think.",
+    "💖 Keep going. Your story isn't finished yet.",
+    "🌟 Better days are coming.",
+    "🌸 Beautiful things take time.",
+    "💫 Never give up on yourself.",
+    "❤️ You deserve happiness and peace.",
+    "🔥 Keep your head up and keep moving.",
+    "🌈 Tough moments don't last forever.",
+    "💎 Don't compare your journey to someone else's.",
+    "🌻 Keep growing and becoming better.",
+    "🚀 Dream big and keep going.",
+    "❤️‍🩹 It's okay to take your time.",
+    "⭐ One day you'll be proud you didn't quit."
+];
+
+var lastMessage = -1;
+
+document.getElementById("loveButton").addEventListener("click", function() {
+
+    var message = document.getElementById("message");
+
+    var number;
+
+    do {
+        number = Math.floor(Math.random() * messages.length);
+    } while (number === lastMessage);
+
+    lastMessage = number;
+
+    message.innerHTML = messages[number];
+
+    createHearts();
+
+});
+
+
+function createHearts() {
+
+    var button = document.getElementById("loveButton");
+
+    var rect = button.getBoundingClientRect();
+
+    var hearts = ["❤️", "💗", "💖", "💕", "💓"];
+
+    for (var i = 0; i < 25; i++) {
+
+        var heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left =
+            (rect.left + rect.width / 2) + "px";
+
+        heart.style.top =
+            (rect.top + rect.height / 2) + "px";
+
+        heart.style.setProperty(
+            "--x",
+            ((Math.random() - 0.5) * 350) + "px"
+        );
+
+        heart.style.setProperty(
+            "--y",
+            ((Math.random() - 0.5) * 350) + "px"
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+            heart.remove();
+        }, 2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
